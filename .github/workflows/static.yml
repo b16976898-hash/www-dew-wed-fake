@@ -1,0 +1,138 @@
+# Simple workflow for deploying static content to GitHub Pages
+name: Deploy static content to Pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["main"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Single deploy job since we're just deploying
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repository
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v
+
+        <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema Ultra Secreto</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00ff99;
+            font-family: monospace;
+            margin: 0;
+            overflow: hidden;
+        }
+        #contenedor {
+            text-align: center;
+            margin-top: 20%;
+        }
+        .barra {
+            width: 300px;
+            height: 20px;
+            border: 2px solid #00ff99;
+            margin: 15px auto;
+        }
+        .progreso {
+            height: 100%;
+            width: 0%;
+            background-color: #00ff99;
+        }
+        #hackeo {
+            white-space: pre-wrap;
+            font-size: 14px;
+            padding: 10px;
+        }
+        button {
+            background: black;
+            color: #00ff99;
+            border: 1px solid #00ff99;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div id="contenedor">
+    <h1>Accediendo al sistema...</h1>
+    <p id="texto">Verificando archivos confidenciales</p>
+    <div class="barra">
+        <div class="progreso" id="barra"></div>
+    </div>
+</div>
+
+<script>
+    let progreso = 0;
+    let barra = document.getElementById("barra");
+    let texto = document.getElementById("texto");
+
+    let intervalo = setInterval(() => {
+        progreso += 5;
+        barra.style.width = progreso + "%";
+
+        if (progreso === 50) texto.innerText = "Saltando firewall del gobierno...";
+        if (progreso === 80) texto.innerText = "Casi listo...";
+
+        if (progreso >= 100) {
+            clearInterval(intervalo);
+            document.body.innerHTML = `
+                <div style="text-align:center; margin-top:30%;">
+                    <h1>😎 JAJA, ERA BROMA</h1>
+                    <p>No hackeaste nada.</p>
+                    <button onclick="iniciarHackeo()">Intentar otra vez</button>
+                </div>
+            `;
+        }
+    }, 200);
+
+    function iniciarHackeo() {
+        document.body.innerHTML = `<div id="hackeo"></div>`;
+        const hackeo = document.getElementById("hackeo");
+        const caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
+
+        setInterval(() => {
+            let linea = "";
+            for (let i = 0; i < 80; i++) {
+                linea += caracteres.charAt(Math.floor(Math.random() * caracteres.length));
+            }
+            hackeo.textContent += linea + "\n";
+            window.scrollTo(0, document.body.scrollHeight);
+        }, 50);
+    }
+</script>
+
+</body>
+</html>
